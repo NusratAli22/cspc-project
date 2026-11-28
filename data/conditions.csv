@@ -1,0 +1,2 @@
+battery_id,ambient_temp_C,discharge_mode,discharge_current_A,cutoff_voltage_V,eol_capacity_Ah,source_readme
+B0005,24,CC,2,2.7,1.4,README_05_06_07_18.txt
