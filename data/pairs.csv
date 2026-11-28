@@ -1,0 +1,11 @@
+pair_id,factor,cell_a,cell_b,level_a,level_b,held_constant,cycle_window
+T1,temperature_C,B0033,B0029,24,43,4 A / 2.0 V,40
+T2,temperature_C,B0034,B0030,24,43,4 A / 2.2 V,40
+T3,temperature_C,B0005,B0056,24,4,2 A / 2.7 V,100
+T4,temperature_C,B0006,B0055,24,4,2 A / 2.5 V,100
+T5,temperature_C,B0007,B0054,24,4,2 A / 2.2 V,100
+C1,current_A,B0045,B0053,1,2,4 C / 2.0 V,55
+C2,current_A,B0046,B0054,1,2,4 C / 2.2 V,70
+C3,current_A,B0047,B0055,1,2,4 C / 2.5 V,70
+C4,current_A,B0048,B0056,1,2,4 C / 2.7 V,70
+C5,current_A,B0007,B0034,2,4,24 C / 2.2 V,160
