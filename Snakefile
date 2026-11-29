@@ -12,6 +12,7 @@ rule all:
         "results/filtered_cycles.csv",
         "results/resistance_correlation.csv",
         "results/fade_fits.csv",
+        "results/fade_rates.csv",
 
 
 rule clean:
@@ -55,6 +56,16 @@ rule fit:
         "results/fade_fits.csv",
     shell:
         "python src/fit.py {input.data} {output}"
+
+rule rates:
+    # fade rate and resistance growth per battery with bootstrap 95% CIs
+    input:
+        data="results/filtered_cycles.csv",
+        code="src/rates.py",
+    output:
+        "results/fade_rates.csv",
+    shell:
+        "python src/rates.py {input.data} {output}"
 
 rule test:
     # run the unit tests:  snakemake test --cores 1
