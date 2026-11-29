@@ -10,6 +10,7 @@ rule all:
     # the final files we want; add new outputs here as the project grows
     input:
         "results/filtered_cycles.csv",
+        "results/resistance_correlation.csv",
 
 
 rule clean:
@@ -33,6 +34,16 @@ rule signal:
         "results/filtered_cycles.csv",
     shell:
         "python src/signal_processing.py {input.data} {output}"
+
+rule correlation:
+    # Spearman correlation between capacity and resistance (Re, Rct) per battery
+    input:
+        data="results/filtered_cycles.csv",
+        code="src/stats.py",
+    output:
+        "results/resistance_correlation.csv",
+    shell:
+        "python src/stats.py {input.data} {output}"
 
 
 rule test:
