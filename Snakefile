@@ -11,6 +11,7 @@ rule all:
     input:
         "results/filtered_cycles.csv",
         "results/resistance_correlation.csv",
+        "results/fade_fits.csv",
 
 
 rule clean:
@@ -45,6 +46,15 @@ rule correlation:
     shell:
         "python src/stats.py {input.data} {output}"
 
+rule fit:
+    # fit linear, sqrt and exponential fade models to every battery; compare with AIC
+    input:
+        data="results/filtered_cycles.csv",
+        code="src/fit.py",
+    output:
+        "results/fade_fits.csv",
+    shell:
+        "python src/fit.py {input.data} {output}"
 
 rule test:
     # run the unit tests:  snakemake test --cores 1
