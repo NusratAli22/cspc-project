@@ -1,0 +1,41 @@
+# Snakefile: rebuilds every result from the raw data with one command
+#
+#   snakemake --cores 1
+#
+# Each rule says which files it needs (input), which file it makes (output)
+# and the command that makes it. Snakemake works out the order by itself and
+# only reruns a step when its inputs or its code have changed.
+
+rule all:
+    # the final files we want; add new outputs here as the project grows
+    input:
+        "results/filtered_cycles.csv",
+
+
+rule clean:
+    # raw NASA metadata -> one clean row per battery per discharge cycle
+    input:
+        meta="data/raw/metadata.csv",
+        conditions="data/conditions.csv",
+        code="src/load.py",
+    output:
+        "results/clean_cycles.csv",
+    shell:
+        "python src/load.py {input.meta} {input.conditions} {output}"
+
+
+rule signal:
+    # remove one-cycle glitches (Hampel filter) and flag regeneration jumps
+    input:
+        data="results/clean_cycles.csv",
+        code="src/signal_processing.py",
+    output:
+        "results/filtered_cycles.csv",
+    shell:
+        "python src/signal_processing.py {input.data} {output}"
+
+
+rule test:
+    # run the unit tests:  snakemake test --cores 1
+    shell:
+        "pytest"
