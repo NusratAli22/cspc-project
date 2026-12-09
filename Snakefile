@@ -19,6 +19,8 @@ rule all:
         "results/table1_conditions.tex",
         "results/fig1_cleaning.pdf",
         "results/fig2_pairs.pdf",
+        "results/fig3_rates.pdf",
+        "results/table3_models.tex",
 
 
 rule clean:
@@ -118,6 +120,29 @@ rule figures:
         fig2="results/fig2_pairs.pdf",
     shell:
         "python src/plots.py {input.data} {input.pairs} {output.fig1} {output.fig2}"
+
+
+rule fig3:
+    # Fig 3: fade rate +/- 95% CI per battery, grouped by condition
+    input:
+        rates="results/fade_rates.csv",
+        code="src/fig3_rates.py",
+    output:
+        "results/fig3_rates.pdf",
+    shell:
+        "python src/fig3_rates.py {input.rates} {output}"
+
+
+rule table3:
+    # Table 3: AIC comparison of the fade models per battery
+    input:
+        fits="results/fade_fits.csv",
+        conditions="data/conditions.csv",
+        code="src/table3_models.py",
+    output:
+        "results/table3_models.tex",
+    shell:
+        "python src/table3_models.py {input.fits} {input.conditions} {output}"
 
 
 rule test:
