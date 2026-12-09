@@ -16,6 +16,7 @@ rule all:
         "results/ode_fits.csv",
         "results/pair_comparison.csv",
         "results/residual_normality.csv",
+        "results/table1_conditions.tex",
 
 
 rule clean:
@@ -91,6 +92,17 @@ rule pair_stats:
         normality="results/residual_normality.csv",
     shell:
         "python src/pair_stats.py {input.data} {input.pairs} {output.pairs} {output.normality}"
+
+
+rule tables:
+    # LaTeX tables for the paper, generated from the data
+    input:
+        conditions="data/conditions.csv",
+        code="src/tables.py",
+    output:
+        "results/table1_conditions.tex",
+    shell:
+        "python src/tables.py {input.conditions} {output}"
 
 
 rule test:
