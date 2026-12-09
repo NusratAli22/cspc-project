@@ -13,6 +13,7 @@ rule all:
         "results/resistance_correlation.csv",
         "results/fade_fits.csv",
         "results/fade_rates.csv",
+        "results/ode_fits.csv",
 
 
 rule clean:
@@ -67,6 +68,16 @@ rule rates:
     shell:
         "python src/rates.py {input.data} {output}"
 
+rule ode:
+    # fit the SEI-growth ODE model (solve_ivp) to every battery
+    input:
+        data="results/filtered_cycles.csv",
+        code="src/ode_model.py",
+    output:
+        "results/ode_fits.csv",
+    shell:
+        "python src/ode_model.py {input.data} {output}"
+        
 rule test:
     # run the unit tests:  snakemake test --cores 1
     shell:
