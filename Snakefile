@@ -17,6 +17,8 @@ rule all:
         "results/pair_comparison.csv",
         "results/residual_normality.csv",
         "results/table1_conditions.tex",
+        "results/fig1_cleaning.pdf",
+        "results/fig2_pairs.pdf",
 
 
 rule clean:
@@ -103,6 +105,19 @@ rule tables:
         "results/table1_conditions.tex",
     shell:
         "python src/tables.py {input.conditions} {output}"
+
+
+rule figures:
+    # Fig 1 (cleaning) and Fig 2 (matched pairs) for the paper
+    input:
+        data="results/filtered_cycles.csv",
+        pairs="data/pairs.csv",
+        code="src/plots.py",
+    output:
+        fig1="results/fig1_cleaning.pdf",
+        fig2="results/fig2_pairs.pdf",
+    shell:
+        "python src/plots.py {input.data} {input.pairs} {output.fig1} {output.fig2}"
 
 
 rule test:
