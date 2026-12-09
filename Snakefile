@@ -14,6 +14,8 @@ rule all:
         "results/fade_fits.csv",
         "results/fade_rates.csv",
         "results/ode_fits.csv",
+        "results/pair_comparison.csv",
+        "results/residual_normality.csv",
 
 
 rule clean:
@@ -78,6 +80,19 @@ rule ode:
     shell:
         "python src/ode_model.py {input.data} {output}"
         
+rule pair_stats:
+    # compare fade rates of matched pairs (bootstrap CI); Shapiro-Wilk on fit residuals
+    input:
+        data="results/filtered_cycles.csv",
+        pairs="data/pairs.csv",
+        code="src/pair_stats.py",
+    output:
+        pairs="results/pair_comparison.csv",
+        normality="results/residual_normality.csv",
+    shell:
+        "python src/pair_stats.py {input.data} {input.pairs} {output.pairs} {output.normality}"
+
+
 rule test:
     # run the unit tests:  snakemake test --cores 1
     shell:
