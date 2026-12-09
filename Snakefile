@@ -21,6 +21,7 @@ rule all:
         "results/fig2_pairs.pdf",
         "results/fig3_rates.pdf",
         "results/table3_models.tex",
+        "results/fig5_ode.pdf",
 
 
 rule clean:
@@ -143,6 +144,18 @@ rule table3:
         "results/table3_models.tex",
     shell:
         "python src/table3_models.py {input.fits} {input.conditions} {output}"
+
+
+rule fig5:
+    # Fig 5: fitted SEI-growth ODE model vs measured capacity (4 example cells)
+    input:
+        data="results/filtered_cycles.csv",
+        fits="results/ode_fits.csv",
+        code="src/fig5_ode.py",
+    output:
+        "results/fig5_ode.pdf",
+    shell:
+        "python src/fig5_ode.py {input.data} {input.fits} {output}"
 
 
 rule test:
