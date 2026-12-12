@@ -22,6 +22,8 @@ rule all:
         "results/fig3_rates.pdf",
         "results/table3_models.tex",
         "results/fig5_ode.pdf",
+        "results/table2_pairs.tex",
+        "results/fig4_resistance.pdf",
 
 
 rule clean:
@@ -156,6 +158,29 @@ rule fig5:
         "results/fig5_ode.pdf",
     shell:
         "python src/fig5_ode.py {input.data} {input.fits} {output}"
+
+
+rule table2:
+    # Table 2: matched-pair fade-rate differences with bootstrap 95% CIs
+    input:
+        pairs="results/pair_comparison.csv",
+        code="src/table2_pairs.py",
+    output:
+        "results/table2_pairs.tex",
+    shell:
+        "python src/table2_pairs.py {input.pairs} {output}"
+
+
+rule fig4:
+    # Fig 4: Rct vs capacity (a) and Q-Q plot of fit residuals (b)
+    input:
+        data="results/filtered_cycles.csv",
+        normality="results/residual_normality.csv",
+        code="src/fig4_resistance.py",
+    output:
+        "results/fig4_resistance.pdf",
+    shell:
+        "python src/fig4_resistance.py {input.data} {input.normality} {output}"
 
 
 rule test:
