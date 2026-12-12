@@ -31,6 +31,7 @@ Throughout this project, we aim to answer several questions:
 ## 3. Dataset
 
 To answer these questions, we use the NASA Lithium-Ion Battery Aging Dataset.
+The [NASA Battery Dataset](https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset), publicly available on Kaggle, to study how different operating conditions affect battery aging.
 
 The dataset contains measurements collected during repeated charging, discharging and impedance tests under different experimental conditions.
 
@@ -46,7 +47,7 @@ Several important parameters help us understand what happens inside a battery as
 
 - **Capacity (Ah)** — how much electric charge a battery can deliver.
 - **Cycle number** — how many discharge cycles a battery has undergone.
-- **Electrolyte resistance (Re)** — resistance associated with the movement of ions through the electrolyte.
+- **Electrolyte resistance (Re)** — resistance related with the movement of ions through the electrolyte.
 - **Charge-transfer resistance (Rct)** — resistance associated with electrochemical reactions at the electrode surfaces.
 - **Cut-off voltage** — the voltage at which the discharge process is stopped.
 
@@ -54,7 +55,7 @@ Several important parameters help us understand what happens inside a battery as
 
 ### Data Cleaning
 
-Working with real experimental data can be challenging. Measurements may contain errors, incomplete experiments or unusual values that can influence the final results.
+Working with real experimental data can be challenging. Measurements may contain errors, not completed experiments or unusual values that can influence the final results.
 
 Before starting our analysis, we organize the data, select the relevant batteries, remove unreliable measurements and arrange the discharge cycles in chronological order.
 
@@ -62,9 +63,9 @@ We also connect resistance measurements with their corresponding discharge cycle
 
 ### Signal Processing
 
-Battery capacity does not always decrease smoothly. Sometimes, a battery appears to recover a small amount of capacity between two consecutive cycles.
+Battery capacity does not always decrease in a smooth way. Sometimes, a battery appears to recover a tiny amount of capacity between two consecutive cycles.
 
-To distinguish unusual measurements from meaningful changes, we apply a Hampel filter and identify temporary capacity increases known as regeneration events.
+To differentiate unusual measurements from meaningful changes, we apply a Hampel filter and identify temporary capacity increases known as regeneration events.
 
 This helps us observe the overall aging behaviour of each battery more clearly.
 
@@ -74,13 +75,13 @@ One of the main objectives of our project is to measure how quickly a battery lo
 
 We use linear regression to estimate the capacity fade rate, expressed as the percentage of starting capacity lost per cycle.
 
-For example, a battery with a fade rate of 0.2% per cycle loses, on average, 0.2% of its reference capacity during each cycle.
+Example given, a battery with a fade rate of 0.2% per cycle loses, on average, 0.2% of its reference capacity during each cycle.
 
 We also use bootstrap resampling to calculate 95% confidence intervals and understand the uncertainty associated with our estimates.
 
 ### Mathematical Modelling
 
-Do all batteries age in the same way?
+Do all batteries age in the same way? That is an essential one.
 
 Some batteries may lose capacity at a nearly constant rate, while others may experience faster degradation during their early cycles.
 
@@ -98,7 +99,7 @@ We use the Akaike Information Criterion (AIC) to determine which model best desc
 
 As batteries age, changes also happen in their internal chemical and electrical properties.
 
-We use Spearman's rank correlation to investigate whether decreasing battery capacity is associated with increasing internal resistance.
+We use Spearman's rank correlation to determine whether decreasing battery capacity is associated with increasing internal resistance.
 
 This allows us to explore the relationship between the electrical performance of a battery and its degradation.
 
@@ -251,7 +252,7 @@ These results provide the quantitative foundation for the interpretation and dis
 
 An important part of scientific research is making sure that others can repeat the same analysis and obtain consistent results.
 
-For this reason, we use Snakemake to automate our workflow and Conda to manage the required software dependencies.
+For this reason, we use Snakemake to automate our workflow and Conda to manage the required software requirements.
 
 The entire analysis can be reproduced from the raw experimental data using a single command.
 
