@@ -293,6 +293,16 @@ Basically, understanding how batteries age can contribute to developing better s
 - **Data Source:** NASA Battery Aging Dataset
 - **Students Participated:** Nusrat Ali, Zahra Gasimzade, Aytan Rzayeva, Fidan Abbasli, Musa Huseynov
 
+### Contributions
+
+| Member | Contribution |
+|---|---|
+| Nusrat Ali | Team lead; repository, environment and raw data; data loading and cleaning; Snakemake workflow; tests |
+| Zahra Gasimzade | Hampel filter; fade-law fits and bootstrap rates; Figures 1–3 and Table 3; tests |
+| Aytan Rzayeva | Table 1 generator with tests; Overleaf; first drafts of the Introduction and Data |
+| Fidan Abbasli | Test conditions and matched pairs; resistance and pair statistics; Table 2 and Figure 4; tests |
+| Musa Huseynov | SEI-growth ODE model with tests; Figure 5 |
+
 ## 14. License
 
 This project is licensed under the [MIT License](LICENSE).
